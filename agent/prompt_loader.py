@@ -1,3 +1,8 @@
+# Conv AI Assignment
+# Group: 140
+# Project: Electricity Customer Service
+
+
 """Loads prompt templates from the /prompts folder and fills {{placeholders}}."""
 from __future__ import annotations
 

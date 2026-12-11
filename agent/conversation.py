@@ -1,3 +1,7 @@
+# Conv AI Assignment
+# Group: 140
+# Project: Electricity Customer Service
+
 """Conversation manager: the orchestration layer of ServiceMate.
 
 Per turn (``ServiceMate.handle``):
