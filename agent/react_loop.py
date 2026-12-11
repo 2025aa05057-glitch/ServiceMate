@@ -1,3 +1,8 @@
+# Conv AI Assignment
+# Group: 140
+# Project: Electricity Customer Service
+
+
 """Own ReAct loop: think -> act (one tool) -> observe -> repeat (Task 3b, 3d).
 
 Stopping rules
