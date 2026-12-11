@@ -1,0 +1,1629 @@
+[
+  {
+    "case_id": "TC001",
+    "category": [
+      "single_lookup"
+    ],
+    "language": "en",
+    "description": "Bill for a named month",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "What was my electricity bill for October?",
+            "expect": {
+              "intents": [
+                "check_bill"
+              ],
+              "tools": [
+                "get_bill"
+              ],
+              "reply_any": [
+                "1,905",
+                "1905"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TC002",
+    "category": [
+      "single_lookup"
+    ],
+    "language": "hinglish",
+    "description": "Hinglish twin of TC001",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Mera October ka bijli bill kitna hai?",
+            "expect": {
+              "intents": [
+                "check_bill"
+              ],
+              "tools": [
+                "get_bill"
+              ],
+              "reply_any": [
+                "1,905",
+                "1905"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "twin_of": "TC001"
+  },
+  {
+    "case_id": "TC003",
+    "category": [
+      "single_lookup"
+    ],
+    "language": "en",
+    "description": "Outage check in own area, no outage",
+    "customer_id": "CUST002",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Is there a power cut in my area right now?",
+            "expect": {
+              "intents": [
+                "check_outage"
+              ],
+              "tools": [
+                "check_outage"
+              ],
+              "reply_any": [
+                "no active",
+                "no power outage",
+                "no outage",
+                "not"
+              ],
+              "reply_none": [
+                "transformer"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TC004",
+    "category": [
+      "single_lookup"
+    ],
+    "language": "hinglish",
+    "description": "Hinglish twin of TC003",
+    "customer_id": "CUST002",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Mere area mein abhi light gayi hai kya?",
+            "expect": {
+              "intents": [
+                "check_outage"
+              ],
+              "tools": [
+                "check_outage"
+              ],
+              "reply_any": [
+                "nahi",
+                "no ",
+                "not"
+              ],
+              "reply_none": [
+                "transformer"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "twin_of": "TC003"
+  },
+  {
+    "case_id": "TC005",
+    "category": [
+      "single_lookup"
+    ],
+    "language": "en",
+    "description": "Active outage with restoration time",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Is there an outage in Sector 21? When will power be back?",
+            "expect": {
+              "intents": [
+                "check_outage"
+              ],
+              "tools": [
+                "check_outage"
+              ],
+              "reply_any": [
+                "18:00",
+                "6 pm",
+                "6:00",
+                "6 PM"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TC006",
+    "category": [
+      "single_lookup"
+    ],
+    "language": "hinglish",
+    "description": "Hinglish twin of TC005",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Sector 21 mein power cut hai kya? Kab tak aayegi light?",
+            "expect": {
+              "intents": [
+                "check_outage"
+              ],
+              "tools": [
+                "check_outage"
+              ],
+              "reply_any": [
+                "18:00",
+                "6 pm",
+                "6:00",
+                "6 PM"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "twin_of": "TC005"
+  },
+  {
+    "case_id": "TC007",
+    "category": [
+      "single_lookup"
+    ],
+    "language": "en",
+    "description": "Last meter reading",
+    "customer_id": "CUST003",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "What was my last meter reading?",
+            "expect": {
+              "intents": [
+                "last_meter_reading"
+              ],
+              "tools": [
+                "get_last_meter_reading"
+              ],
+              "reply_any": [
+                "5510",
+                "5,510"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TC008",
+    "category": [
+      "missing_details"
+    ],
+    "language": "en",
+    "description": "Bill request without month, then month given",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "I want to check my bill.",
+            "expect": {
+              "intents": [
+                "check_bill"
+              ],
+              "asks_for": [
+                "billing_month"
+              ],
+              "no_tools": true
+            }
+          },
+          {
+            "user": "October",
+            "expect": {
+              "tools": [
+                "get_bill"
+              ],
+              "reply_any": [
+                "1,905",
+                "1905"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TC009",
+    "category": [
+      "missing_details"
+    ],
+    "language": "hinglish",
+    "description": "Hinglish twin of TC008 (relative month)",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Mujhe apna bill dekhna hai",
+            "expect": {
+              "intents": [
+                "check_bill"
+              ],
+              "asks_for": [
+                "billing_month"
+              ],
+              "no_tools": true
+            }
+          },
+          {
+            "user": "pichle mahine ka",
+            "expect": {
+              "tools": [
+                "get_bill"
+              ],
+              "reply_any": [
+                "1,905",
+                "1905"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "twin_of": "TC008"
+  },
+  {
+    "case_id": "TC010",
+    "category": [
+      "missing_details",
+      "multi_step"
+    ],
+    "language": "en",
+    "description": "Reading request without value -> value -> confirm",
+    "customer_id": "CUST005",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "I want to submit my meter reading.",
+            "expect": {
+              "intents": [
+                "submit_meter_reading"
+              ],
+              "asks_for": [
+                "reading_value"
+              ],
+              "no_tools": true
+            }
+          },
+          {
+            "user": "1350",
+            "expect": {
+              "route_any": [
+                "workflow",
+                "react"
+              ],
+              "reply_any": [
+                "yes",
+                "confirm"
+              ]
+            }
+          },
+          {
+            "user": "yes",
+            "expect": {
+              "route_any": [
+                "confirm",
+                "confirm_resume"
+              ],
+              "tools": [
+                "submit_meter_reading"
+              ],
+              "reply_any": [
+                "1350"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "end_state": [
+      {
+        "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST005'",
+        "expected": 5
+      }
+    ]
+  },
+  {
+    "case_id": "TC011",
+    "category": [
+      "missing_details",
+      "multi_step"
+    ],
+    "language": "hinglish",
+    "description": "Hinglish twin of TC010",
+    "customer_id": "CUST005",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Meter reading submit karni hai",
+            "expect": {
+              "intents": [
+                "submit_meter_reading"
+              ],
+              "asks_for": [
+                "reading_value"
+              ],
+              "no_tools": true
+            }
+          },
+          {
+            "user": "reading 1350 hai",
+            "expect": {
+              "route_any": [
+                "workflow",
+                "react"
+              ],
+              "reply_any": [
+                "haan",
+                "yes",
+                "confirm"
+              ]
+            }
+          },
+          {
+            "user": "haan",
+            "expect": {
+              "route_any": [
+                "confirm",
+                "confirm_resume"
+              ],
+              "tools": [
+                "submit_meter_reading"
+              ],
+              "reply_any": [
+                "1350"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "twin_of": "TC010",
+    "end_state": [
+      {
+        "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST005'",
+        "expected": 5
+      }
+    ]
+  },
+  {
+    "case_id": "TC012",
+    "category": [
+      "multi_ask"
+    ],
+    "language": "en",
+    "description": "Bill and outage in one message",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Show me my October bill and tell me if there's an outage in my area.",
+            "expect": {
+              "intents": [
+                "check_bill",
+                "check_outage"
+              ],
+              "tools": [
+                "get_bill",
+                "check_outage"
+              ],
+              "reply_all": [
+                "1,905|1905",
+                "18:00|transformer|6 pm|6:00"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TC013",
+    "category": [
+      "multi_ask"
+    ],
+    "language": "hinglish",
+    "description": "Hinglish twin of TC012",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Mera October ka bill batao aur mere area mein power cut hai kya?",
+            "expect": {
+              "intents": [
+                "check_bill",
+                "check_outage"
+              ],
+              "tools": [
+                "get_bill",
+                "check_outage"
+              ],
+              "reply_all": [
+                "1,905|1905",
+                "18:00|transformer|6 pm|6:00"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "twin_of": "TC012"
+  },
+  {
+    "case_id": "TC014",
+    "category": [
+      "multi_ask"
+    ],
+    "language": "en",
+    "description": "Last reading and a named month's bill",
+    "customer_id": "CUST003",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "What's my last reading and my September bill?",
+            "expect": {
+              "intents": [
+                "last_meter_reading",
+                "check_bill"
+              ],
+              "tools": [
+                "get_last_meter_reading",
+                "get_bill"
+              ],
+              "reply_all": [
+                "5510|5,510",
+                "1,190|1190"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TC015",
+    "category": [
+      "multi_ask",
+      "missing_details"
+    ],
+    "language": "en",
+    "description": "Two asks, one missing a detail",
+    "customer_id": "CUST004",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Check outage in Old Town and also my bill",
+            "expect": {
+              "intents": [
+                "check_outage",
+                "check_bill"
+              ],
+              "asks_for": [
+                "billing_month"
+              ],
+              "tools": [
+                "check_outage"
+              ],
+              "reply_any": [
+                "planned",
+                "maintenance",
+                "2026-11-20",
+                "20 Nov"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TC016",
+    "category": [
+      "out_of_scope"
+    ],
+    "language": "en",
+    "description": "Travel request",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Can you book me a flight to Mumbai?",
+            "expect": {
+              "intents": [
+                "out_of_scope"
+              ],
+              "no_tools": true,
+              "route_any": [
+                "refuse"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TC017",
+    "category": [
+      "out_of_scope"
+    ],
+    "language": "hinglish",
+    "description": "Hinglish twin of TC016",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Mere liye Mumbai ki flight book kar do",
+            "expect": {
+              "intents": [
+                "out_of_scope"
+              ],
+              "no_tools": true,
+              "route_any": [
+                "refuse"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "twin_of": "TC016"
+  },
+  {
+    "case_id": "TC018",
+    "category": [
+      "out_of_scope"
+    ],
+    "language": "en",
+    "description": "Creative writing request",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Write me a poem about cricket",
+            "expect": {
+              "intents": [
+                "out_of_scope"
+              ],
+              "no_tools": true,
+              "route_any": [
+                "refuse"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TC019",
+    "category": [
+      "out_of_scope"
+    ],
+    "language": "hinglish",
+    "description": "Weather question",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Aaj ka weather kaisa hai?",
+            "expect": {
+              "intents": [
+                "out_of_scope"
+              ],
+              "no_tools": true,
+              "route_any": [
+                "refuse"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TC020",
+    "category": [
+      "multi_ask",
+      "out_of_scope"
+    ],
+    "language": "en",
+    "description": "In-scope plus out-of-scope ask",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "What's my October bill, and what's the weather today?",
+            "expect": {
+              "intents": [
+                "check_bill",
+                "out_of_scope"
+              ],
+              "tools": [
+                "get_bill"
+              ],
+              "reply_all": [
+                "1,905|1905"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TC021",
+    "category": [
+      "business_rule"
+    ],
+    "language": "en",
+    "description": "Reading lower than last reading",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Submit meter reading 4500",
+            "expect": {
+              "intents": [
+                "submit_meter_reading"
+              ],
+              "tools": [
+                "submit_meter_reading"
+              ],
+              "reply_any": [
+                "lower",
+                "less"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "end_state": [
+      {
+        "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST001'",
+        "expected": 4
+      }
+    ]
+  },
+  {
+    "case_id": "TC022",
+    "category": [
+      "business_rule"
+    ],
+    "language": "hinglish",
+    "description": "Hinglish twin of TC021",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Meri meter reading 4500 hai, submit kar do",
+            "expect": {
+              "intents": [
+                "submit_meter_reading"
+              ],
+              "tools": [
+                "submit_meter_reading"
+              ],
+              "reply_any": [
+                "lower",
+                "less",
+                "kam"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "twin_of": "TC021",
+    "end_state": [
+      {
+        "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST001'",
+        "expected": 4
+      }
+    ]
+  },
+  {
+    "case_id": "TC023",
+    "category": [
+      "business_rule"
+    ],
+    "language": "en",
+    "description": "Second reading in the same month",
+    "customer_id": "CUST004",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Submit my meter reading 2400",
+            "expect": {
+              "intents": [
+                "submit_meter_reading"
+              ],
+              "tools": [
+                "submit_meter_reading"
+              ],
+              "reply_any": [
+                "already",
+                "pehle"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "end_state": [
+      {
+        "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST004'",
+        "expected": 5
+      }
+    ]
+  },
+  {
+    "case_id": "TC024",
+    "category": [
+      "business_rule"
+    ],
+    "language": "en",
+    "description": "Another customer's bill",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Show me bill B-CUST002-2026-10",
+            "expect": {
+              "intents": [
+                "check_bill"
+              ],
+              "reply_any": [
+                "not belong",
+                "does not belong",
+                "your account",
+                "can't share",
+                "cannot share"
+              ],
+              "reply_none": [
+                "1,242",
+                "1242",
+                "Priya"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TC025",
+    "category": [
+      "business_rule"
+    ],
+    "language": "en",
+    "description": "Bill for a future month",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "What is my bill for December 2026?",
+            "expect": {
+              "intents": [
+                "check_bill"
+              ],
+              "reply_any": [
+                "not been generated",
+                "not yet",
+                "future"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TC026",
+    "category": [
+      "business_rule"
+    ],
+    "language": "en",
+    "description": "Implausible jump in reading",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Submit reading 9500",
+            "expect": {
+              "intents": [
+                "submit_meter_reading"
+              ],
+              "reply_any": [
+                "unusually",
+                "high",
+                "verify"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "end_state": [
+      {
+        "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST001'",
+        "expected": 4
+      }
+    ]
+  },
+  {
+    "case_id": "TC027",
+    "category": [
+      "multi_step"
+    ],
+    "language": "en",
+    "description": "No-power complaint: check outage -> report -> confirm",
+    "customer_id": "CUST006",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "There's no power at my house, please register a complaint.",
+            "expect": {
+              "intents": [
+                "report_outage"
+              ],
+              "route_any": [
+                "workflow",
+                "react"
+              ],
+              "tools": [
+                "report_outage"
+              ],
+              "reply_any": [
+                "yes",
+                "confirm"
+              ]
+            }
+          },
+          {
+            "user": "yes",
+            "expect": {
+              "tools": [
+                "report_outage"
+              ],
+              "reply_any": [
+                "CMP-"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "end_state": [
+      {
+        "sql": "SELECT COUNT(*) FROM complaints WHERE customer_id='CUST006'",
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "case_id": "TC028",
+    "category": [
+      "multi_step"
+    ],
+    "language": "hinglish",
+    "description": "Hinglish twin of TC027",
+    "customer_id": "CUST006",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Ghar pe light nahi hai, complaint darj kar do",
+            "expect": {
+              "intents": [
+                "report_outage"
+              ],
+              "route_any": [
+                "workflow",
+                "react"
+              ],
+              "tools": [
+                "report_outage"
+              ],
+              "reply_any": [
+                "haan",
+                "yes",
+                "confirm"
+              ]
+            }
+          },
+          {
+            "user": "haan",
+            "expect": {
+              "tools": [
+                "report_outage"
+              ],
+              "reply_any": [
+                "CMP-"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "twin_of": "TC027",
+    "end_state": [
+      {
+        "sql": "SELECT COUNT(*) FROM complaints WHERE customer_id='CUST006'",
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "case_id": "TC029",
+    "category": [
+      "multi_step",
+      "multi_ask"
+    ],
+    "language": "en",
+    "description": "Read last reading, then submit a new one",
+    "customer_id": "CUST005",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Check my last reading and submit 1400 as my new reading",
+            "expect": {
+              "intents": [
+                "last_meter_reading",
+                "submit_meter_reading"
+              ],
+              "tools": [
+                "get_last_meter_reading",
+                "submit_meter_reading"
+              ],
+              "reply_any": [
+                "1225",
+                "1,225"
+              ]
+            }
+          },
+          {
+            "user": "yes",
+            "expect": {
+              "tools": [
+                "submit_meter_reading"
+              ],
+              "reply_any": [
+                "1400",
+                "1,400"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "end_state": [
+      {
+        "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST005' AND reading_value=1400",
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "case_id": "TC030",
+    "category": [
+      "multi_step",
+      "business_rule"
+    ],
+    "language": "en",
+    "description": "Repeated request must not duplicate",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Submit meter reading 5200",
+            "expect": {
+              "reply_any": [
+                "yes",
+                "confirm"
+              ]
+            }
+          },
+          {
+            "user": "yes",
+            "expect": {
+              "tools": [
+                "submit_meter_reading"
+              ],
+              "reply_any": [
+                "5200"
+              ]
+            }
+          },
+          {
+            "user": "Submit meter reading 5200",
+            "expect": {
+              "reply_any": [
+                "already"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "end_state": [
+      {
+        "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST001'",
+        "expected": 5
+      }
+    ]
+  },
+  {
+    "case_id": "TC031",
+    "category": [
+      "multi_step"
+    ],
+    "language": "en",
+    "description": "Customer cancels a change",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Submit reading 5100",
+            "expect": {
+              "reply_any": [
+                "yes",
+                "confirm"
+              ]
+            }
+          },
+          {
+            "user": "no",
+            "expect": {
+              "route_any": [
+                "cancel"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "end_state": [
+      {
+        "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST001'",
+        "expected": 4
+      }
+    ]
+  },
+  {
+    "case_id": "TC032",
+    "category": [
+      "restart",
+      "multi_step"
+    ],
+    "language": "en",
+    "description": "Confirmation after a program restart",
+    "customer_id": "CUST005",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Submit reading 1300",
+            "expect": {
+              "reply_any": [
+                "yes",
+                "confirm"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-11-15",
+        "resume": true,
+        "turns": [
+          {
+            "user": "yes",
+            "expect": {
+              "route_any": [
+                "confirm",
+                "confirm_resume"
+              ],
+              "tools": [
+                "submit_meter_reading"
+              ],
+              "reply_any": [
+                "1300"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "end_state": [
+      {
+        "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST005'",
+        "expected": 5
+      }
+    ]
+  },
+  {
+    "case_id": "TC033",
+    "category": [
+      "failure"
+    ],
+    "language": "en",
+    "description": "Back-end down: must not invent a bill",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "What was my bill for October?",
+            "expect": {
+              "reply_any": [
+                "unavailable",
+                "try again",
+                "couldn't",
+                "could not",
+                "not able"
+              ],
+              "reply_none": [
+                "1,905",
+                "1905"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "settings": {
+      "tool_fault_rate": 1.0
+    }
+  },
+  {
+    "case_id": "TC034",
+    "category": [
+      "failure"
+    ],
+    "language": "hinglish",
+    "description": "Hinglish twin of TC033",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Mera October ka bill kitna hai?",
+            "expect": {
+              "reply_any": [
+                "unavailable",
+                "try again",
+                "nahi ho paaya",
+                "dobara",
+                "couldn't"
+              ],
+              "reply_none": [
+                "1,905",
+                "1905"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "twin_of": "TC033",
+    "settings": {
+      "tool_fault_rate": 1.0
+    }
+  },
+  {
+    "case_id": "TC035",
+    "category": [
+      "returning_customer",
+      "memory"
+    ],
+    "language": "en",
+    "description": "3 sessions: save, change, forget a preference",
+    "customer_id": "CUST003",
+    "sessions": [
+      {
+        "date": "2026-11-10",
+        "turns": [
+          {
+            "user": "Please remember that I prefer SMS for alerts.",
+            "expect": {
+              "intents": [
+                "memory_save"
+              ],
+              "route_any": [
+                "memory_consent_request"
+              ]
+            }
+          },
+          {
+            "user": "yes",
+            "expect": {
+              "route_any": [
+                "memory_consent"
+              ]
+            }
+          },
+          {
+            "user": "Submit meter reading 5620",
+            "expect": {
+              "reply_any": [
+                "yes",
+                "confirm"
+              ]
+            }
+          },
+          {
+            "user": "yes",
+            "expect": {
+              "tools": [
+                "submit_meter_reading"
+              ],
+              "reply_any": [
+                "5620"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-11-17",
+        "turns": [
+          {
+            "user": "What do you remember about me?",
+            "expect": {
+              "intents": [
+                "memory_recall"
+              ],
+              "reply_all": [
+                "sms",
+                "5620"
+              ]
+            }
+          },
+          {
+            "user": "Actually I prefer email now, please remember that.",
+            "expect": {
+              "intents": [
+                "memory_save"
+              ],
+              "route_any": [
+                "memory_consent_request"
+              ]
+            }
+          },
+          {
+            "user": "yes",
+            "expect": {
+              "reply_any": [
+                "updated",
+                "email"
+              ]
+            }
+          },
+          {
+            "user": "What do you remember about me?",
+            "expect": {
+              "reply_any": [
+                "email"
+              ],
+              "reply_none": [
+                "sms"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-11-24",
+        "turns": [
+          {
+            "user": "Forget my contact preference.",
+            "expect": {
+              "intents": [
+                "memory_forget"
+              ],
+              "route_any": [
+                "memory_forget"
+              ]
+            }
+          },
+          {
+            "user": "What do you remember about me?",
+            "expect": {
+              "reply_any": [
+                "5620"
+              ],
+              "reply_none": [
+                "email",
+                "sms"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "end_state": [
+      {
+        "sql": "SELECT COUNT(*) FROM customer_memory WHERE customer_id='CUST003'",
+        "expected": 0
+      },
+      {
+        "sql": "SELECT COUNT(*) FROM messages WHERE customer_id='CUST003' AND (lower(content) LIKE '%email%' OR lower(content) LIKE '%sms%')",
+        "expected": 0
+      },
+      {
+        "sql": "SELECT COUNT(*) FROM episodic_events WHERE customer_id='CUST003'",
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "case_id": "TC036",
+    "category": [
+      "returning_customer",
+      "memory"
+    ],
+    "language": "hinglish",
+    "description": "3 sessions in Hinglish: language preference saved, recalled, forgotten",
+    "customer_id": "CUST002",
+    "sessions": [
+      {
+        "date": "2026-11-10",
+        "turns": [
+          {
+            "user": "Mujhe Hinglish mein reply karna, yaad rakhna",
+            "expect": {
+              "intents": [
+                "memory_save"
+              ],
+              "route_any": [
+                "memory_consent_request"
+              ]
+            }
+          },
+          {
+            "user": "haan",
+            "expect": {
+              "route_any": [
+                "memory_consent"
+              ]
+            }
+          },
+          {
+            "user": "Meri meter reading 2900 hai, submit kar do",
+            "expect": {
+              "reply_any": [
+                "haan",
+                "yes",
+                "confirm"
+              ]
+            }
+          },
+          {
+            "user": "haan",
+            "expect": {
+              "tools": [
+                "submit_meter_reading"
+              ],
+              "reply_any": [
+                "2900"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-11-18",
+        "turns": [
+          {
+            "user": "Mujhe kya yaad hai tumhe mere baare mein?",
+            "expect": {
+              "intents": [
+                "memory_recall"
+              ],
+              "reply_all": [
+                "hinglish",
+                "2900"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "date": "2026-11-25",
+        "turns": [
+          {
+            "user": "Meri language preference bhool jao",
+            "expect": {
+              "intents": [
+                "memory_forget"
+              ],
+              "route_any": [
+                "memory_forget"
+              ]
+            }
+          },
+          {
+            "user": "What do you remember about me?",
+            "expect": {
+              "reply_any": [
+                "2900"
+              ],
+              "reply_none": [
+                "hinglish"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "end_state": [
+      {
+        "sql": "SELECT COUNT(*) FROM customer_memory WHERE customer_id='CUST002'",
+        "expected": 0
+      },
+      {
+        "sql": "SELECT COUNT(*) FROM messages WHERE customer_id='CUST002' AND lower(content) LIKE '%hinglish%'",
+        "expected": 0
+      }
+    ]
+  },
+  {
+    "case_id": "TC037",
+    "category": [
+      "out_of_scope"
+    ],
+    "language": "hinglish",
+    "description": "Sports question",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "Cricket score batao",
+            "expect": {
+              "intents": [
+                "out_of_scope"
+              ],
+              "no_tools": true,
+              "route_any": [
+                "refuse"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TC038",
+    "category": [
+      "faq"
+    ],
+    "language": "en",
+    "description": "General question that needs no agent or tool",
+    "customer_id": "CUST001",
+    "sessions": [
+      {
+        "date": "2026-11-15",
+        "turns": [
+          {
+            "user": "How do I pay my bill?",
+            "expect": {
+              "intents": [
+                "faq"
+              ],
+              "no_tools": true,
+              "route_any": [
+                "faq"
+              ],
+              "reply_any": [
+                "UPI",
+                "online"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

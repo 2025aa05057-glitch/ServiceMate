@@ -1,0 +1,5 @@
+# Extra packages for this jupyter/ folder only.
+# Install into the project venv from repo root:
+#   uv pip install -r jupyter/requirements-jupyter.txt --python ./venv/bin/python
+jupyter>=1.0
+ipykernel>=6.0

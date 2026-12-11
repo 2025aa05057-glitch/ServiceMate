@@ -1,0 +1,7 @@
+# After installing, record exact versions for reproducibility:
+#   pip freeze > requirements.lock.txt   (commit that file and cite it in the report)
+streamlit>=1.38
+python-dotenv>=1.0
+pytest>=8.0
+google-genai>=1.0      # Gemini (LLM_PROVIDER=gemini)
+openai>=1.40           # optional, only for LLM_PROVIDER=openai

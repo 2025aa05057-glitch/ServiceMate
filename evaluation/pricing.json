@@ -1,0 +1,11 @@
+{
+  "_note": "USD per 1 million tokens. Filled from the provider pricing pages on 2026-12-10. Thinking tokens are billed as output tokens. Cite the source URL and date in the report. Free-tier usage is $0 at billing time; report estimates still use these paid rates as required.",
+  "_source": "https://aistudio.google.com/docs/pricing and https://cloud.google.com/model-garden/pricing (accessed 2026-12-10); https://openai.com/api/pricing (gpt-4o-mini)",
+  "models": {
+    "gemini-3.5-flash":      {"input_per_million": 1.50, "output_per_million": 9.00},
+    "gemini-3.5-flash-lite": {"input_per_million": 0.30, "output_per_million": 2.50},
+    "gemini-2.5-flash":      {"input_per_million": 0.30, "output_per_million": 2.50},
+    "gemini-2.5-flash-lite": {"input_per_million": 0.10, "output_per_million": 0.40},
+    "gpt-4o-mini":           {"input_per_million": 0.15, "output_per_million": 0.60}
+  }
+}

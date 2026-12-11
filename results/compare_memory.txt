@@ -1,0 +1,125 @@
+{
+  "short_term": [
+    {
+      "strategy": "window",
+      "window": 4,
+      "avg_history_tokens": 48.6,
+      "max_history_tokens": 74,
+      "facts_kept_at_last_turn": [],
+      "facts_forgotten": [
+        "Sector 21",
+        "1,905",
+        "18:00",
+        "5200",
+        "MR-ABC12345"
+      ]
+    },
+    {
+      "strategy": "summary_window",
+      "window": 4,
+      "avg_history_tokens": 113.0,
+      "max_history_tokens": 201,
+      "facts_kept_at_last_turn": [
+        "Sector 21",
+        "1,905",
+        "18:00",
+        "5200",
+        "MR-ABC12345"
+      ],
+      "facts_forgotten": []
+    },
+    {
+      "strategy": "window",
+      "window": 6,
+      "avg_history_tokens": 68.3,
+      "max_history_tokens": 106,
+      "facts_kept_at_last_turn": [],
+      "facts_forgotten": [
+        "Sector 21",
+        "1,905",
+        "18:00",
+        "5200",
+        "MR-ABC12345"
+      ]
+    },
+    {
+      "strategy": "summary_window",
+      "window": 6,
+      "avg_history_tokens": 116.7,
+      "max_history_tokens": 213,
+      "facts_kept_at_last_turn": [
+        "Sector 21",
+        "1,905",
+        "18:00",
+        "5200",
+        "MR-ABC12345"
+      ],
+      "facts_forgotten": []
+    },
+    {
+      "strategy": "window",
+      "window": 8,
+      "avg_history_tokens": 85.8,
+      "max_history_tokens": 133,
+      "facts_kept_at_last_turn": [
+        "5200",
+        "MR-ABC12345"
+      ],
+      "facts_forgotten": [
+        "Sector 21",
+        "1,905",
+        "18:00"
+      ]
+    },
+    {
+      "strategy": "summary_window",
+      "window": 8,
+      "avg_history_tokens": 117.8,
+      "max_history_tokens": 216,
+      "facts_kept_at_last_turn": [
+        "Sector 21",
+        "1,905",
+        "18:00",
+        "5200",
+        "MR-ABC12345"
+      ],
+      "facts_forgotten": []
+    }
+  ],
+  "token_budget": [
+    {
+      "strategy": "priority",
+      "limit": 450,
+      "used": 447,
+      "by_section": {
+        "system": 300,
+        "memory": 0,
+        "history": 0,
+        "tool_results": 132,
+        "message": 15
+      },
+      "items_cut": 18,
+      "memory_items_kept": 0,
+      "history_lines_kept": 0,
+      "tool_results_truncated": false,
+      "over_budget": false
+    },
+    {
+      "strategy": "drop_oldest",
+      "limit": 450,
+      "used": 409,
+      "by_section": {
+        "system": 300,
+        "memory": 24,
+        "history": 0,
+        "tool_results": 70,
+        "message": 15
+      },
+      "items_cut": 17,
+      "memory_items_kept": 2,
+      "history_lines_kept": 0,
+      "tool_results_truncated": true,
+      "over_budget": false
+    }
+  ]
+}

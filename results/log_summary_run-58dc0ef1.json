@@ -1,0 +1,30 @@
+{
+  "run_id": "run-58dc0ef1",
+  "llm_calls_ok": 0,
+  "llm_calls_failed": 0,
+  "turns": 66,
+  "tool_calls": 46,
+  "tool_failures": 9,
+  "by_model": {},
+  "by_purpose": {},
+  "by_language_llm_calls": {},
+  "tokens_per_turn_by_language": {
+    "en": 0,
+    "hinglish": 0
+  },
+  "turn_latency_ms_mean": 11.2,
+  "turn_latency_ms_p95": 22.3,
+  "total_cost_usd": 0.0,
+  "cost_per_turn_usd": 0.0,
+  "models_without_price": [],
+  "guard_triggers": 0,
+  "nlu_repairs": 0,
+  "nlu_fallbacks": 0,
+  "budget_cuts": 0,
+  "monthly": {
+    "assumed_conversations_per_day": 2000,
+    "assumed_turns_per_conversation": 4,
+    "turns_per_month": 240000,
+    "monthly_cost_usd": 0.0
+  }
+}

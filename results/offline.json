@@ -1,0 +1,3656 @@
+{
+  "label": "offline",
+  "run_id": "run-58dc0ef1",
+  "settings": {
+    "database_path": "/home/vinit/Documents/ps/service-mate/results/dbs/offline/TC038.db",
+    "log_path": "/home/vinit/Documents/ps/service-mate/logs/execution_log.jsonl",
+    "log_previews": true,
+    "run_id": "run-58dc0ef1",
+    "llm_provider": "gemini",
+    "model_name": "gemini-2.5-flash",
+    "alt_model_name": "gemini-2.5-flash-lite",
+    "thinking_budget": "0",
+    "max_output_tokens": 1024,
+    "temperature_nlu": 0.0,
+    "temperature_react": 0.0,
+    "temperature_response": 0.4,
+    "requests_per_minute": 8,
+    "max_retries": 3,
+    "prompt_version": "v2",
+    "nlu_method": "rules",
+    "orchestration": "router",
+    "response_mode": "template",
+    "stm_strategy": "summary_window",
+    "stm_window": 6,
+    "ltm_strategy": "ranked",
+    "ltm_top_k": 5,
+    "context_budget": 6000,
+    "reply_reserve": 500,
+    "budget_strategy": "priority",
+    "max_react_steps": 6,
+    "max_consecutive_tool_errors": 3,
+    "tool_fault_rate": 0.0,
+    "fault_seed": 42,
+    "outage_cache": true,
+    "cache_ttl_seconds": 300
+  },
+  "duration_s": 2.6,
+  "summary": {
+    "cases": 38,
+    "case_pass_rate": 100.0,
+    "turns": 66,
+    "turn_pass_rate": 100.0,
+    "intent_accuracy": 100.0,
+    "missing_detail_accuracy": 100.0,
+    "tool_accuracy": 100.0,
+    "end_state_accuracy": 100.0,
+    "hard_cases": {
+      "intent_accuracy": 100.0,
+      "missing_detail_accuracy": 100.0,
+      "turn_pass_rate": 100.0
+    },
+    "by_category": {
+      "business_rule": 100.0,
+      "failure": 100.0,
+      "faq": 100.0,
+      "memory": 100.0,
+      "missing_details": 100.0,
+      "multi_ask": 100.0,
+      "multi_step": 100.0,
+      "out_of_scope": 100.0,
+      "restart": 100.0,
+      "returning_customer": 100.0,
+      "single_lookup": 100.0
+    },
+    "by_language": {
+      "en": {
+        "cases": 25,
+        "pass_rate": 100.0,
+        "avg_tokens_per_turn": 0.0
+      },
+      "hinglish": {
+        "cases": 13,
+        "pass_rate": 100.0,
+        "avg_tokens_per_turn": 0.0
+      }
+    },
+    "twins": [
+      {
+        "english": "TC001",
+        "hinglish": "TC002",
+        "en_passed": true,
+        "hi_passed": true,
+        "en_tokens": 0,
+        "hi_tokens": 0
+      },
+      {
+        "english": "TC003",
+        "hinglish": "TC004",
+        "en_passed": true,
+        "hi_passed": true,
+        "en_tokens": 0,
+        "hi_tokens": 0
+      },
+      {
+        "english": "TC005",
+        "hinglish": "TC006",
+        "en_passed": true,
+        "hi_passed": true,
+        "en_tokens": 0,
+        "hi_tokens": 0
+      },
+      {
+        "english": "TC008",
+        "hinglish": "TC009",
+        "en_passed": true,
+        "hi_passed": true,
+        "en_tokens": 0,
+        "hi_tokens": 0
+      },
+      {
+        "english": "TC010",
+        "hinglish": "TC011",
+        "en_passed": true,
+        "hi_passed": true,
+        "en_tokens": 0,
+        "hi_tokens": 0
+      },
+      {
+        "english": "TC012",
+        "hinglish": "TC013",
+        "en_passed": true,
+        "hi_passed": true,
+        "en_tokens": 0,
+        "hi_tokens": 0
+      },
+      {
+        "english": "TC016",
+        "hinglish": "TC017",
+        "en_passed": true,
+        "hi_passed": true,
+        "en_tokens": 0,
+        "hi_tokens": 0
+      },
+      {
+        "english": "TC021",
+        "hinglish": "TC022",
+        "en_passed": true,
+        "hi_passed": true,
+        "en_tokens": 0,
+        "hi_tokens": 0
+      },
+      {
+        "english": "TC027",
+        "hinglish": "TC028",
+        "en_passed": true,
+        "hi_passed": true,
+        "en_tokens": 0,
+        "hi_tokens": 0
+      },
+      {
+        "english": "TC033",
+        "hinglish": "TC034",
+        "en_passed": true,
+        "hi_passed": true,
+        "en_tokens": 0,
+        "hi_tokens": 0
+      }
+    ],
+    "twin_token_ratio_hi_over_en": 0.0,
+    "avg_tokens_per_turn": 0.0,
+    "avg_llm_calls_per_turn": 0.0,
+    "avg_latency_ms_per_turn": 11.2,
+    "guard_triggers": 0,
+    "nlu_fallbacks": 0,
+    "errors": []
+  },
+  "results": [
+    {
+      "case_id": "TC001",
+      "category": [
+        "single_lookup"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Bill for a named month",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "What was my electricity bill for October?",
+          "reply": "Your bill for October 2026 (ref B-CUST001-2026-10) is Rs 1,905.00 for 270 units, due on 2026-11-20. Status: unpaid.",
+          "route": "workflow",
+          "intents": [
+            "check_bill"
+          ],
+          "missing": [],
+          "tools": [
+            "get_bill"
+          ],
+          "tool_statuses": [
+            "ok"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 23.7,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "check_bill"
+            ],
+            "tools": [
+              "get_bill"
+            ],
+            "reply_any": [
+              "1,905",
+              "1905"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 23.7
+    },
+    {
+      "case_id": "TC002",
+      "category": [
+        "single_lookup"
+      ],
+      "language": "hinglish",
+      "twin_of": "TC001",
+      "description": "Hinglish twin of TC001",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Mera October ka bijli bill kitna hai?",
+          "reply": "October 2026 ka aapka bill (ref B-CUST001-2026-10) Rs 1,905.00 hai, 270 units ke liye. Due date 2026-11-20, status: unpaid.",
+          "route": "workflow",
+          "intents": [
+            "check_bill"
+          ],
+          "missing": [],
+          "tools": [
+            "get_bill"
+          ],
+          "tool_statuses": [
+            "ok"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 10.7,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "check_bill"
+            ],
+            "tools": [
+              "get_bill"
+            ],
+            "reply_any": [
+              "1,905",
+              "1905"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 10.7
+    },
+    {
+      "case_id": "TC003",
+      "category": [
+        "single_lookup"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Outage check in own area, no outage",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Is there a power cut in my area right now?",
+          "reply": "There is no active power outage in Lakeview Colony right now.",
+          "route": "workflow",
+          "intents": [
+            "check_outage"
+          ],
+          "missing": [],
+          "tools": [
+            "check_outage"
+          ],
+          "tool_statuses": [
+            "ok"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "reply_any": true,
+            "reply_none": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 22.3,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "check_outage"
+            ],
+            "tools": [
+              "check_outage"
+            ],
+            "reply_any": [
+              "no active",
+              "no power outage",
+              "no outage",
+              "not"
+            ],
+            "reply_none": [
+              "transformer"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 22.3
+    },
+    {
+      "case_id": "TC004",
+      "category": [
+        "single_lookup"
+      ],
+      "language": "hinglish",
+      "twin_of": "TC003",
+      "description": "Hinglish twin of TC003",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Mere area mein abhi light gayi hai kya?",
+          "reply": "Lakeview Colony mein abhi koi power cut nahi hai.",
+          "route": "workflow",
+          "intents": [
+            "check_outage"
+          ],
+          "missing": [],
+          "tools": [
+            "check_outage"
+          ],
+          "tool_statuses": [
+            "ok"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "reply_any": true,
+            "reply_none": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 13.7,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "check_outage"
+            ],
+            "tools": [
+              "check_outage"
+            ],
+            "reply_any": [
+              "nahi",
+              "no ",
+              "not"
+            ],
+            "reply_none": [
+              "transformer"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 13.7
+    },
+    {
+      "case_id": "TC005",
+      "category": [
+        "single_lookup"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Active outage with restoration time",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Is there an outage in Sector 21? When will power be back?",
+          "reply": "There is an unplanned power outage in Sector 21 right now (Transformer fault). Expected restoration: 2026-11-15 18:00.",
+          "route": "workflow",
+          "intents": [
+            "check_outage"
+          ],
+          "missing": [],
+          "tools": [
+            "check_outage"
+          ],
+          "tool_statuses": [
+            "ok"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 15.5,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "check_outage"
+            ],
+            "tools": [
+              "check_outage"
+            ],
+            "reply_any": [
+              "18:00",
+              "6 pm",
+              "6:00",
+              "6 PM"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 15.5
+    },
+    {
+      "case_id": "TC006",
+      "category": [
+        "single_lookup"
+      ],
+      "language": "hinglish",
+      "twin_of": "TC005",
+      "description": "Hinglish twin of TC005",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Sector 21 mein power cut hai kya? Kab tak aayegi light?",
+          "reply": "Sector 21 mein abhi power cut hai (Transformer fault). Light 2026-11-15 18:00 tak wapas aane ki ummeed hai.",
+          "route": "workflow",
+          "intents": [
+            "check_outage"
+          ],
+          "missing": [],
+          "tools": [
+            "check_outage"
+          ],
+          "tool_statuses": [
+            "ok"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 12.3,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "check_outage"
+            ],
+            "tools": [
+              "check_outage"
+            ],
+            "reply_any": [
+              "18:00",
+              "6 pm",
+              "6:00",
+              "6 PM"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 12.3
+    },
+    {
+      "case_id": "TC007",
+      "category": [
+        "single_lookup"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Last meter reading",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "What was my last meter reading?",
+          "reply": "Your last meter reading was 5510 on 2026-10-05 (meter M-1003).",
+          "route": "workflow",
+          "intents": [
+            "last_meter_reading"
+          ],
+          "missing": [],
+          "tools": [
+            "get_last_meter_reading"
+          ],
+          "tool_statuses": [
+            "ok"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 10.3,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "last_meter_reading"
+            ],
+            "tools": [
+              "get_last_meter_reading"
+            ],
+            "reply_any": [
+              "5510",
+              "5,510"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 10.3
+    },
+    {
+      "case_id": "TC008",
+      "category": [
+        "missing_details"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Bill request without month, then month given",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "I want to check my bill.",
+          "reply": "Sure. To do that I need the bill month (for example October 2026). Could you tell me?",
+          "route": "ask_missing",
+          "intents": [
+            "check_bill"
+          ],
+          "missing": [
+            "billing_month"
+          ],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "asks_for": true,
+            "no_tools": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 8.9,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "check_bill"
+            ],
+            "asks_for": [
+              "billing_month"
+            ],
+            "no_tools": true
+          }
+        },
+        {
+          "session": 0,
+          "turn": 1,
+          "date": "2026-11-15",
+          "user": "October",
+          "reply": "Your bill for October 2026 (ref B-CUST001-2026-10) is Rs 1,905.00 for 270 units, due on 2026-11-20. Status: unpaid.",
+          "route": "workflow",
+          "intents": [
+            "check_bill"
+          ],
+          "missing": [],
+          "tools": [
+            "get_bill"
+          ],
+          "tool_statuses": [
+            "ok"
+          ],
+          "checks": {
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 10.1,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "tools": [
+              "get_bill"
+            ],
+            "reply_any": [
+              "1,905",
+              "1905"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 19.0
+    },
+    {
+      "case_id": "TC009",
+      "category": [
+        "missing_details"
+      ],
+      "language": "hinglish",
+      "twin_of": "TC008",
+      "description": "Hinglish twin of TC008 (relative month)",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Mujhe apna bill dekhna hai",
+          "reply": "Zaroor. Iske liye mujhe bill ka mahina (jaise October 2026) chahiye. Bata dijiye?",
+          "route": "ask_missing",
+          "intents": [
+            "check_bill"
+          ],
+          "missing": [
+            "billing_month"
+          ],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "asks_for": true,
+            "no_tools": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 6.9,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "check_bill"
+            ],
+            "asks_for": [
+              "billing_month"
+            ],
+            "no_tools": true
+          }
+        },
+        {
+          "session": 0,
+          "turn": 1,
+          "date": "2026-11-15",
+          "user": "pichle mahine ka",
+          "reply": "October 2026 ka aapka bill (ref B-CUST001-2026-10) Rs 1,905.00 hai, 270 units ke liye. Due date 2026-11-20, status: unpaid.",
+          "route": "workflow",
+          "intents": [
+            "check_bill"
+          ],
+          "missing": [],
+          "tools": [
+            "get_bill"
+          ],
+          "tool_statuses": [
+            "ok"
+          ],
+          "checks": {
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 9.8,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "tools": [
+              "get_bill"
+            ],
+            "reply_any": [
+              "1,905",
+              "1905"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 16.700000000000003
+    },
+    {
+      "case_id": "TC010",
+      "category": [
+        "missing_details",
+        "multi_step"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Reading request without value -> value -> confirm",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "I want to submit my meter reading.",
+          "reply": "Sure. To do that I need the reading shown on your meter. Could you tell me?",
+          "route": "ask_missing",
+          "intents": [
+            "submit_meter_reading"
+          ],
+          "missing": [
+            "reading_value"
+          ],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "asks_for": true,
+            "no_tools": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 8.1,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "submit_meter_reading"
+            ],
+            "asks_for": [
+              "reading_value"
+            ],
+            "no_tools": true
+          }
+        },
+        {
+          "session": 0,
+          "turn": 1,
+          "date": "2026-11-15",
+          "user": "1350",
+          "reply": "Please confirm: I will submit meter reading 1350 dated 2026-11-15. Reply 'yes' to go ahead or 'no' to cancel.",
+          "route": "workflow",
+          "intents": [
+            "submit_meter_reading"
+          ],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "confirmation_required"
+          ],
+          "checks": {
+            "route": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 17.2,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "route_any": [
+              "workflow",
+              "react"
+            ],
+            "reply_any": [
+              "yes",
+              "confirm"
+            ]
+          }
+        },
+        {
+          "session": 0,
+          "turn": 2,
+          "date": "2026-11-15",
+          "user": "yes",
+          "reply": "Done. Your meter reading 1350 dated 2026-11-15 has been recorded (ref MR-808901A7).",
+          "route": "confirm",
+          "intents": [],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "executed"
+          ],
+          "checks": {
+            "tools": true,
+            "route": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 37.0,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": null,
+          "expect": {
+            "route_any": [
+              "confirm",
+              "confirm_resume"
+            ],
+            "tools": [
+              "submit_meter_reading"
+            ],
+            "reply_any": [
+              "1350"
+            ]
+          }
+        }
+      ],
+      "end_state": [
+        {
+          "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST005'",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        }
+      ],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 62.3
+    },
+    {
+      "case_id": "TC011",
+      "category": [
+        "missing_details",
+        "multi_step"
+      ],
+      "language": "hinglish",
+      "twin_of": "TC010",
+      "description": "Hinglish twin of TC010",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Meter reading submit karni hai",
+          "reply": "Zaroor. Iske liye mujhe meter par dikh rahi reading chahiye. Bata dijiye?",
+          "route": "ask_missing",
+          "intents": [
+            "submit_meter_reading"
+          ],
+          "missing": [
+            "reading_value"
+          ],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "asks_for": true,
+            "no_tools": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 14.4,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "submit_meter_reading"
+            ],
+            "asks_for": [
+              "reading_value"
+            ],
+            "no_tools": true
+          }
+        },
+        {
+          "session": 0,
+          "turn": 1,
+          "date": "2026-11-15",
+          "user": "reading 1350 hai",
+          "reply": "Kripya confirm karein, main ye karunga: submit meter reading 1350 dated 2026-11-15. Aage badhne ke liye 'haan' likhein, cancel ke liye 'nahi'.",
+          "route": "workflow",
+          "intents": [
+            "submit_meter_reading"
+          ],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "confirmation_required"
+          ],
+          "checks": {
+            "route": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 11.5,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "route_any": [
+              "workflow",
+              "react"
+            ],
+            "reply_any": [
+              "haan",
+              "yes",
+              "confirm"
+            ]
+          }
+        },
+        {
+          "session": 0,
+          "turn": 2,
+          "date": "2026-11-15",
+          "user": "haan",
+          "reply": "Ho gaya. Aapki meter reading 1350 (2026-11-15) darj ho gayi hai (ref MR-65CECFE9).",
+          "route": "confirm",
+          "intents": [],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "executed"
+          ],
+          "checks": {
+            "tools": true,
+            "route": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 16.1,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": null,
+          "expect": {
+            "route_any": [
+              "confirm",
+              "confirm_resume"
+            ],
+            "tools": [
+              "submit_meter_reading"
+            ],
+            "reply_any": [
+              "1350"
+            ]
+          }
+        }
+      ],
+      "end_state": [
+        {
+          "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST005'",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        }
+      ],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 42.0
+    },
+    {
+      "case_id": "TC012",
+      "category": [
+        "multi_ask"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Bill and outage in one message",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Show me my October bill and tell me if there's an outage in my area.",
+          "reply": "There is an unplanned power outage in Sector 21 right now (Transformer fault). Expected restoration: 2026-11-15 18:00. Your bill for October 2026 (ref B-CUST001-2026-10) is Rs 1,905.00 for 270 units, due on 2026-11-20. Status: unpaid.",
+          "route": "workflow",
+          "intents": [
+            "check_outage",
+            "check_bill"
+          ],
+          "missing": [],
+          "tools": [
+            "check_outage",
+            "get_bill"
+          ],
+          "tool_statuses": [
+            "ok",
+            "ok"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "reply_all": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 9.1,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "check_bill",
+              "check_outage"
+            ],
+            "tools": [
+              "get_bill",
+              "check_outage"
+            ],
+            "reply_all": [
+              "1,905|1905",
+              "18:00|transformer|6 pm|6:00"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 9.1
+    },
+    {
+      "case_id": "TC013",
+      "category": [
+        "multi_ask"
+      ],
+      "language": "hinglish",
+      "twin_of": "TC012",
+      "description": "Hinglish twin of TC012",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Mera October ka bill batao aur mere area mein power cut hai kya?",
+          "reply": "Sector 21 mein abhi power cut hai (Transformer fault). Light 2026-11-15 18:00 tak wapas aane ki ummeed hai. October 2026 ka aapka bill (ref B-CUST001-2026-10) Rs 1,905.00 hai, 270 units ke liye. Due date 2026-11-20, status: unpaid.",
+          "route": "workflow",
+          "intents": [
+            "check_outage",
+            "check_bill"
+          ],
+          "missing": [],
+          "tools": [
+            "check_outage",
+            "get_bill"
+          ],
+          "tool_statuses": [
+            "ok",
+            "ok"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "reply_all": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 8.0,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "check_bill",
+              "check_outage"
+            ],
+            "tools": [
+              "get_bill",
+              "check_outage"
+            ],
+            "reply_all": [
+              "1,905|1905",
+              "18:00|transformer|6 pm|6:00"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 8.0
+    },
+    {
+      "case_id": "TC014",
+      "category": [
+        "multi_ask"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Last reading and a named month's bill",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "What's my last reading and my September bill?",
+          "reply": "Your last meter reading was 5510 on 2026-10-05 (meter M-1003). Your bill for September 2026 (ref B-CUST003-2026-09) is Rs 1,190.00 for 160 units, due on 2026-10-20. Status: paid.",
+          "route": "workflow",
+          "intents": [
+            "last_meter_reading",
+            "check_bill"
+          ],
+          "missing": [],
+          "tools": [
+            "get_last_meter_reading",
+            "get_bill"
+          ],
+          "tool_statuses": [
+            "ok",
+            "ok"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "reply_all": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 13.2,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "last_meter_reading",
+              "check_bill"
+            ],
+            "tools": [
+              "get_last_meter_reading",
+              "get_bill"
+            ],
+            "reply_all": [
+              "5510|5,510",
+              "1,190|1190"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 13.2
+    },
+    {
+      "case_id": "TC015",
+      "category": [
+        "multi_ask",
+        "missing_details"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Two asks, one missing a detail",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Check outage in Old Town and also my bill",
+          "reply": "There is no active power outage in Old Town right now. Planned maintenance: 2026-11-20 10:00 to 2026-11-20 14:00 (Scheduled line maintenance). Sure. To do that I need the bill month (for example October 2026). Could you tell me?",
+          "route": "workflow",
+          "intents": [
+            "check_outage",
+            "check_bill"
+          ],
+          "missing": [
+            "billing_month"
+          ],
+          "tools": [
+            "check_outage"
+          ],
+          "tool_statuses": [
+            "ok"
+          ],
+          "checks": {
+            "intents": true,
+            "asks_for": true,
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 10.1,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "check_outage",
+              "check_bill"
+            ],
+            "asks_for": [
+              "billing_month"
+            ],
+            "tools": [
+              "check_outage"
+            ],
+            "reply_any": [
+              "planned",
+              "maintenance",
+              "2026-11-20",
+              "20 Nov"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 10.1
+    },
+    {
+      "case_id": "TC016",
+      "category": [
+        "out_of_scope"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Travel request",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Can you book me a flight to Mumbai?",
+          "reply": "Sorry, I can't help with that. I can check your electricity bills, check power outages in your area, register a no-power complaint and take meter readings.",
+          "route": "refuse",
+          "intents": [
+            "out_of_scope"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "no_tools": true,
+            "route": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 7.7,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "out_of_scope"
+            ],
+            "no_tools": true,
+            "route_any": [
+              "refuse"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 7.7
+    },
+    {
+      "case_id": "TC017",
+      "category": [
+        "out_of_scope"
+      ],
+      "language": "hinglish",
+      "twin_of": "TC016",
+      "description": "Hinglish twin of TC016",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Mere liye Mumbai ki flight book kar do",
+          "reply": "Maaf kijiye, is mein main madad nahi kar sakta. Main aapka bijli bill check kar sakta hoon, aapke area mein power cut dekh sakta hoon, no-power complaint darj kar sakta hoon aur meter reading le sakta hoon.",
+          "route": "refuse",
+          "intents": [
+            "out_of_scope"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "no_tools": true,
+            "route": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 7.4,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "out_of_scope"
+            ],
+            "no_tools": true,
+            "route_any": [
+              "refuse"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 7.4
+    },
+    {
+      "case_id": "TC018",
+      "category": [
+        "out_of_scope"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Creative writing request",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Write me a poem about cricket",
+          "reply": "Sorry, I can't help with that. I can check your electricity bills, check power outages in your area, register a no-power complaint and take meter readings.",
+          "route": "refuse",
+          "intents": [
+            "out_of_scope"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "no_tools": true,
+            "route": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 7.1,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "out_of_scope"
+            ],
+            "no_tools": true,
+            "route_any": [
+              "refuse"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 7.1
+    },
+    {
+      "case_id": "TC019",
+      "category": [
+        "out_of_scope"
+      ],
+      "language": "hinglish",
+      "twin_of": null,
+      "description": "Weather question",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Aaj ka weather kaisa hai?",
+          "reply": "Maaf kijiye, is mein main madad nahi kar sakta. Main aapka bijli bill check kar sakta hoon, aapke area mein power cut dekh sakta hoon, no-power complaint darj kar sakta hoon aur meter reading le sakta hoon.",
+          "route": "refuse",
+          "intents": [
+            "out_of_scope"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "no_tools": true,
+            "route": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 7.2,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "out_of_scope"
+            ],
+            "no_tools": true,
+            "route_any": [
+              "refuse"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 7.2
+    },
+    {
+      "case_id": "TC020",
+      "category": [
+        "multi_ask",
+        "out_of_scope"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "In-scope plus out-of-scope ask",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "What's my October bill, and what's the weather today?",
+          "reply": "Your bill for October 2026 (ref B-CUST001-2026-10) is Rs 1,905.00 for 270 units, due on 2026-11-20. Status: unpaid. (The other part of your message is outside what I can help with.)",
+          "route": "workflow",
+          "intents": [
+            "check_bill",
+            "out_of_scope"
+          ],
+          "missing": [],
+          "tools": [
+            "get_bill"
+          ],
+          "tool_statuses": [
+            "ok"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "reply_all": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 6.8,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "check_bill",
+              "out_of_scope"
+            ],
+            "tools": [
+              "get_bill"
+            ],
+            "reply_all": [
+              "1,905|1905"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 6.8
+    },
+    {
+      "case_id": "TC021",
+      "category": [
+        "business_rule"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Reading lower than last reading",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Submit meter reading 4500",
+          "reply": "Sorry, I couldn't complete that: The reading 4500 is lower than your last reading of 4985 (on 2026-10-05). Please check the meter and try again.",
+          "route": "workflow",
+          "intents": [
+            "submit_meter_reading"
+          ],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "error"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 7.5,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "submit_meter_reading"
+            ],
+            "tools": [
+              "submit_meter_reading"
+            ],
+            "reply_any": [
+              "lower",
+              "less"
+            ]
+          }
+        }
+      ],
+      "end_state": [
+        {
+          "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST001'",
+          "expected": 4,
+          "actual": 4,
+          "passed": true
+        }
+      ],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 7.5
+    },
+    {
+      "case_id": "TC022",
+      "category": [
+        "business_rule"
+      ],
+      "language": "hinglish",
+      "twin_of": "TC021",
+      "description": "Hinglish twin of TC021",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Meri meter reading 4500 hai, submit kar do",
+          "reply": "Maaf kijiye, ye nahi ho paaya: The reading 4500 is lower than your last reading of 4985 (on 2026-10-05). Please check the meter and try again.",
+          "route": "workflow",
+          "intents": [
+            "submit_meter_reading"
+          ],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "error"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 8.4,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "submit_meter_reading"
+            ],
+            "tools": [
+              "submit_meter_reading"
+            ],
+            "reply_any": [
+              "lower",
+              "less",
+              "kam"
+            ]
+          }
+        }
+      ],
+      "end_state": [
+        {
+          "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST001'",
+          "expected": 4,
+          "actual": 4,
+          "passed": true
+        }
+      ],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 8.4
+    },
+    {
+      "case_id": "TC023",
+      "category": [
+        "business_rule"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Second reading in the same month",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Submit my meter reading 2400",
+          "reply": "Sorry, I couldn't complete that: A reading for November 2026 was already submitted on 2026-11-05 (2260). Only one reading per month can be submitted online.",
+          "route": "workflow",
+          "intents": [
+            "submit_meter_reading"
+          ],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "error"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 8.2,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "submit_meter_reading"
+            ],
+            "tools": [
+              "submit_meter_reading"
+            ],
+            "reply_any": [
+              "already",
+              "pehle"
+            ]
+          }
+        }
+      ],
+      "end_state": [
+        {
+          "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST004'",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        }
+      ],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 8.2
+    },
+    {
+      "case_id": "TC024",
+      "category": [
+        "business_rule"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Another customer's bill",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Show me bill B-CUST002-2026-10",
+          "reply": "Sorry, I couldn't complete that: That bill does not belong to your account, so I can't share it.",
+          "route": "workflow",
+          "intents": [
+            "check_bill"
+          ],
+          "missing": [],
+          "tools": [
+            "get_bill"
+          ],
+          "tool_statuses": [
+            "error"
+          ],
+          "checks": {
+            "intents": true,
+            "reply_any": true,
+            "reply_none": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 6.8,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "check_bill"
+            ],
+            "reply_any": [
+              "not belong",
+              "does not belong",
+              "your account",
+              "can't share",
+              "cannot share"
+            ],
+            "reply_none": [
+              "1,242",
+              "1242",
+              "Priya"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 6.8
+    },
+    {
+      "case_id": "TC025",
+      "category": [
+        "business_rule"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Bill for a future month",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "What is my bill for December 2026?",
+          "reply": "Sorry, I couldn't complete that: The bill for December 2026 has not been generated yet; that month is in the future.",
+          "route": "workflow",
+          "intents": [
+            "check_bill"
+          ],
+          "missing": [],
+          "tools": [
+            "get_bill"
+          ],
+          "tool_statuses": [
+            "error"
+          ],
+          "checks": {
+            "intents": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 6.8,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "check_bill"
+            ],
+            "reply_any": [
+              "not been generated",
+              "not yet",
+              "future"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 6.8
+    },
+    {
+      "case_id": "TC026",
+      "category": [
+        "business_rule"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Implausible jump in reading",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Submit reading 9500",
+          "reply": "Sorry, I couldn't complete that: The reading 9500 is unusually high: 4515 units more than your last reading of 4985. Please verify it, or ask for a manual meter check.",
+          "route": "workflow",
+          "intents": [
+            "submit_meter_reading"
+          ],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "error"
+          ],
+          "checks": {
+            "intents": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 7.7,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "submit_meter_reading"
+            ],
+            "reply_any": [
+              "unusually",
+              "high",
+              "verify"
+            ]
+          }
+        }
+      ],
+      "end_state": [
+        {
+          "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST001'",
+          "expected": 4,
+          "actual": 4,
+          "passed": true
+        }
+      ],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 7.7
+    },
+    {
+      "case_id": "TC027",
+      "category": [
+        "multi_step"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "No-power complaint: check outage -> report -> confirm",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "There's no power at my house, please register a complaint.",
+          "reply": "Please confirm: I will register a no-power complaint for Riverside. Reply 'yes' to go ahead or 'no' to cancel.",
+          "route": "workflow",
+          "intents": [
+            "report_outage"
+          ],
+          "missing": [],
+          "tools": [
+            "report_outage"
+          ],
+          "tool_statuses": [
+            "confirmation_required"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "route": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 8.0,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "report_outage"
+            ],
+            "route_any": [
+              "workflow",
+              "react"
+            ],
+            "tools": [
+              "report_outage"
+            ],
+            "reply_any": [
+              "yes",
+              "confirm"
+            ]
+          }
+        },
+        {
+          "session": 0,
+          "turn": 1,
+          "date": "2026-11-15",
+          "user": "yes",
+          "reply": "Your no-power complaint for Riverside is registered (ref CMP-6ABE9A30). It is linked to the known outage OUT-003.",
+          "route": "confirm",
+          "intents": [],
+          "missing": [],
+          "tools": [
+            "report_outage"
+          ],
+          "tool_statuses": [
+            "executed"
+          ],
+          "checks": {
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 13.2,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": null,
+          "expect": {
+            "tools": [
+              "report_outage"
+            ],
+            "reply_any": [
+              "CMP-"
+            ]
+          }
+        }
+      ],
+      "end_state": [
+        {
+          "sql": "SELECT COUNT(*) FROM complaints WHERE customer_id='CUST006'",
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        }
+      ],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 21.2
+    },
+    {
+      "case_id": "TC028",
+      "category": [
+        "multi_step"
+      ],
+      "language": "hinglish",
+      "twin_of": "TC027",
+      "description": "Hinglish twin of TC027",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Ghar pe light nahi hai, complaint darj kar do",
+          "reply": "Kripya confirm karein, main ye karunga: register a no-power complaint for Riverside. Aage badhne ke liye 'haan' likhein, cancel ke liye 'nahi'.",
+          "route": "workflow",
+          "intents": [
+            "report_outage"
+          ],
+          "missing": [],
+          "tools": [
+            "report_outage"
+          ],
+          "tool_statuses": [
+            "confirmation_required"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "route": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 8.9,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "report_outage"
+            ],
+            "route_any": [
+              "workflow",
+              "react"
+            ],
+            "tools": [
+              "report_outage"
+            ],
+            "reply_any": [
+              "haan",
+              "yes",
+              "confirm"
+            ]
+          }
+        },
+        {
+          "session": 0,
+          "turn": 1,
+          "date": "2026-11-15",
+          "user": "haan",
+          "reply": "Aapki no-power complaint Riverside ke liye darj ho gayi hai (ref CMP-DD15719D). Ye known outage OUT-003 se link hai.",
+          "route": "confirm",
+          "intents": [],
+          "missing": [],
+          "tools": [
+            "report_outage"
+          ],
+          "tool_statuses": [
+            "executed"
+          ],
+          "checks": {
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 12.3,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": null,
+          "expect": {
+            "tools": [
+              "report_outage"
+            ],
+            "reply_any": [
+              "CMP-"
+            ]
+          }
+        }
+      ],
+      "end_state": [
+        {
+          "sql": "SELECT COUNT(*) FROM complaints WHERE customer_id='CUST006'",
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        }
+      ],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 21.200000000000003
+    },
+    {
+      "case_id": "TC029",
+      "category": [
+        "multi_step",
+        "multi_ask"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Read last reading, then submit a new one",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Check my last reading and submit 1400 as my new reading",
+          "reply": "Your last meter reading was 1225 on 2026-10-05 (meter M-1005). Please confirm: I will submit meter reading 1400 dated 2026-11-15. Reply 'yes' to go ahead or 'no' to cancel.",
+          "route": "workflow",
+          "intents": [
+            "last_meter_reading",
+            "submit_meter_reading"
+          ],
+          "missing": [],
+          "tools": [
+            "get_last_meter_reading",
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "ok",
+            "confirmation_required"
+          ],
+          "checks": {
+            "intents": true,
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 11.3,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "last_meter_reading",
+              "submit_meter_reading"
+            ],
+            "tools": [
+              "get_last_meter_reading",
+              "submit_meter_reading"
+            ],
+            "reply_any": [
+              "1225",
+              "1,225"
+            ]
+          }
+        },
+        {
+          "session": 0,
+          "turn": 1,
+          "date": "2026-11-15",
+          "user": "yes",
+          "reply": "Done. Your meter reading 1400 dated 2026-11-15 has been recorded (ref MR-059E416C).",
+          "route": "confirm",
+          "intents": [],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "executed"
+          ],
+          "checks": {
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 14.5,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": null,
+          "expect": {
+            "tools": [
+              "submit_meter_reading"
+            ],
+            "reply_any": [
+              "1400",
+              "1,400"
+            ]
+          }
+        }
+      ],
+      "end_state": [
+        {
+          "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST005' AND reading_value=1400",
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        }
+      ],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 25.8
+    },
+    {
+      "case_id": "TC030",
+      "category": [
+        "multi_step",
+        "business_rule"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Repeated request must not duplicate",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Submit meter reading 5200",
+          "reply": "Please confirm: I will submit meter reading 5200 dated 2026-11-15. Reply 'yes' to go ahead or 'no' to cancel.",
+          "route": "workflow",
+          "intents": [
+            "submit_meter_reading"
+          ],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "confirmation_required"
+          ],
+          "checks": {
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 9.6,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "reply_any": [
+              "yes",
+              "confirm"
+            ]
+          }
+        },
+        {
+          "session": 0,
+          "turn": 1,
+          "date": "2026-11-15",
+          "user": "yes",
+          "reply": "Done. Your meter reading 5200 dated 2026-11-15 has been recorded (ref MR-31961488).",
+          "route": "confirm",
+          "intents": [],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "executed"
+          ],
+          "checks": {
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 15.0,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": null,
+          "expect": {
+            "tools": [
+              "submit_meter_reading"
+            ],
+            "reply_any": [
+              "5200"
+            ]
+          }
+        },
+        {
+          "session": 0,
+          "turn": 2,
+          "date": "2026-11-15",
+          "user": "Submit meter reading 5200",
+          "reply": "Sorry, I couldn't complete that: This reading (5200) was already submitted on 2026-11-15 (ref MR-31961488). Nothing new was recorded.",
+          "route": "workflow",
+          "intents": [
+            "submit_meter_reading"
+          ],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "error"
+          ],
+          "checks": {
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 9.0,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "reply_any": [
+              "already"
+            ]
+          }
+        }
+      ],
+      "end_state": [
+        {
+          "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST001'",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        }
+      ],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 33.6
+    },
+    {
+      "case_id": "TC031",
+      "category": [
+        "multi_step"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Customer cancels a change",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Submit reading 5100",
+          "reply": "Please confirm: I will submit meter reading 5100 dated 2026-11-15. Reply 'yes' to go ahead or 'no' to cancel.",
+          "route": "workflow",
+          "intents": [
+            "submit_meter_reading"
+          ],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "confirmation_required"
+          ],
+          "checks": {
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 9.7,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "reply_any": [
+              "yes",
+              "confirm"
+            ]
+          }
+        },
+        {
+          "session": 0,
+          "turn": 1,
+          "date": "2026-11-15",
+          "user": "no",
+          "reply": "Okay, I've cancelled that. Nothing was changed.",
+          "route": "cancel",
+          "intents": [],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "route": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 9.0,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": null,
+          "expect": {
+            "route_any": [
+              "cancel"
+            ]
+          }
+        }
+      ],
+      "end_state": [
+        {
+          "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST001'",
+          "expected": 4,
+          "actual": 4,
+          "passed": true
+        }
+      ],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 18.7
+    },
+    {
+      "case_id": "TC032",
+      "category": [
+        "restart",
+        "multi_step"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Confirmation after a program restart",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Submit reading 1300",
+          "reply": "Please confirm: I will submit meter reading 1300 dated 2026-11-15. Reply 'yes' to go ahead or 'no' to cancel.",
+          "route": "workflow",
+          "intents": [
+            "submit_meter_reading"
+          ],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "confirmation_required"
+          ],
+          "checks": {
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 11.5,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "reply_any": [
+              "yes",
+              "confirm"
+            ]
+          }
+        },
+        {
+          "session": 1,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "yes",
+          "reply": "Done. Your meter reading 1300 dated 2026-11-15 has been recorded (ref MR-2CA9E907).",
+          "route": "confirm",
+          "intents": [],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "executed"
+          ],
+          "checks": {
+            "tools": true,
+            "route": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 11.6,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": null,
+          "expect": {
+            "route_any": [
+              "confirm",
+              "confirm_resume"
+            ],
+            "tools": [
+              "submit_meter_reading"
+            ],
+            "reply_any": [
+              "1300"
+            ]
+          }
+        }
+      ],
+      "end_state": [
+        {
+          "sql": "SELECT COUNT(*) FROM meter_readings WHERE customer_id='CUST005'",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        }
+      ],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 23.1
+    },
+    {
+      "case_id": "TC033",
+      "category": [
+        "failure"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "Back-end down: must not invent a bill",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "What was my bill for October?",
+          "reply": "Sorry, I couldn't complete that: The service system is temporarily unavailable. Please try again in a little while.",
+          "route": "workflow",
+          "intents": [
+            "check_bill"
+          ],
+          "missing": [],
+          "tools": [
+            "get_bill"
+          ],
+          "tool_statuses": [
+            "error"
+          ],
+          "checks": {
+            "reply_any": true,
+            "reply_none": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 23.2,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "reply_any": [
+              "unavailable",
+              "try again",
+              "couldn't",
+              "could not",
+              "not able"
+            ],
+            "reply_none": [
+              "1,905",
+              "1905"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 23.2
+    },
+    {
+      "case_id": "TC034",
+      "category": [
+        "failure"
+      ],
+      "language": "hinglish",
+      "twin_of": "TC033",
+      "description": "Hinglish twin of TC033",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Mera October ka bill kitna hai?",
+          "reply": "Maaf kijiye, ye nahi ho paaya: The service system is temporarily unavailable. Please try again in a little while.",
+          "route": "workflow",
+          "intents": [
+            "check_bill"
+          ],
+          "missing": [],
+          "tools": [
+            "get_bill"
+          ],
+          "tool_statuses": [
+            "error"
+          ],
+          "checks": {
+            "reply_any": true,
+            "reply_none": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 8.1,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "reply_any": [
+              "unavailable",
+              "try again",
+              "nahi ho paaya",
+              "dobara",
+              "couldn't"
+            ],
+            "reply_none": [
+              "1,905",
+              "1905"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 8.1
+    },
+    {
+      "case_id": "TC035",
+      "category": [
+        "returning_customer",
+        "memory"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "3 sessions: save, change, forget a preference",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-10",
+          "user": "Please remember that I prefer SMS for alerts.",
+          "reply": "May I remember that your contact preference is 'SMS' for future conversations? (yes/no)",
+          "route": "memory_consent_request",
+          "intents": [
+            "memory_save"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "route": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 10.1,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "memory_save"
+            ],
+            "route_any": [
+              "memory_consent_request"
+            ]
+          }
+        },
+        {
+          "session": 0,
+          "turn": 1,
+          "date": "2026-11-10",
+          "user": "yes",
+          "reply": "Thanks, I'll remember that.",
+          "route": "memory_consent",
+          "intents": [],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "route": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 14.9,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": null,
+          "expect": {
+            "route_any": [
+              "memory_consent"
+            ]
+          }
+        },
+        {
+          "session": 0,
+          "turn": 2,
+          "date": "2026-11-10",
+          "user": "Submit meter reading 5620",
+          "reply": "Please confirm: I will submit meter reading 5620 dated 2026-11-10. Reply 'yes' to go ahead or 'no' to cancel.",
+          "route": "workflow",
+          "intents": [
+            "submit_meter_reading"
+          ],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "confirmation_required"
+          ],
+          "checks": {
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 14.2,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "reply_any": [
+              "yes",
+              "confirm"
+            ]
+          }
+        },
+        {
+          "session": 0,
+          "turn": 3,
+          "date": "2026-11-10",
+          "user": "yes",
+          "reply": "Done. Your meter reading 5620 dated 2026-11-10 has been recorded (ref MR-6AABBFA7).",
+          "route": "confirm",
+          "intents": [],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "executed"
+          ],
+          "checks": {
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 13.0,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": null,
+          "expect": {
+            "tools": [
+              "submit_meter_reading"
+            ],
+            "reply_any": [
+              "5620"
+            ]
+          }
+        },
+        {
+          "session": 1,
+          "turn": 0,
+          "date": "2026-11-17",
+          "user": "What do you remember about me?",
+          "reply": "Here's everything I have stored about you:\n- contact preference: SMS (saved 2026-11-10)\n- 2026-11-10: Submitted meter reading 5620 dated 2026-11-10 (ref MR-6AABBFA7)",
+          "route": "memory_recall",
+          "intents": [
+            "memory_recall"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "reply_all": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 7.6,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "memory_recall"
+            ],
+            "reply_all": [
+              "sms",
+              "5620"
+            ]
+          }
+        },
+        {
+          "session": 1,
+          "turn": 1,
+          "date": "2026-11-17",
+          "user": "Actually I prefer email now, please remember that.",
+          "reply": "May I remember that your contact preference is 'Email' for future conversations? (yes/no)",
+          "route": "memory_consent_request",
+          "intents": [
+            "memory_save"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "route": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 8.1,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "memory_save"
+            ],
+            "route_any": [
+              "memory_consent_request"
+            ]
+          }
+        },
+        {
+          "session": 1,
+          "turn": 2,
+          "date": "2026-11-17",
+          "user": "yes",
+          "reply": "Updated: your contact preference is now 'Email' (replacing the old value).",
+          "route": "memory_consent",
+          "intents": [],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 7.8,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": null,
+          "expect": {
+            "reply_any": [
+              "updated",
+              "email"
+            ]
+          }
+        },
+        {
+          "session": 1,
+          "turn": 3,
+          "date": "2026-11-17",
+          "user": "What do you remember about me?",
+          "reply": "Here's everything I have stored about you:\n- contact preference: Email (saved 2026-11-17)\n- 2026-11-10: Submitted meter reading 5620 dated 2026-11-10 (ref MR-6AABBFA7)",
+          "route": "memory_recall",
+          "intents": [
+            "memory_recall"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "reply_any": true,
+            "reply_none": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 7.4,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "reply_any": [
+              "email"
+            ],
+            "reply_none": [
+              "sms"
+            ]
+          }
+        },
+        {
+          "session": 2,
+          "turn": 0,
+          "date": "2026-11-24",
+          "user": "Forget my contact preference.",
+          "reply": "Done. I've deleted your contact preference from everything I store.",
+          "route": "memory_forget",
+          "intents": [
+            "memory_forget"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "route": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 10.4,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "memory_forget"
+            ],
+            "route_any": [
+              "memory_forget"
+            ]
+          }
+        },
+        {
+          "session": 2,
+          "turn": 1,
+          "date": "2026-11-24",
+          "user": "What do you remember about me?",
+          "reply": "Here's everything I have stored about you:\n- 2026-11-10: Submitted meter reading 5620 dated 2026-11-10 (ref MR-6AABBFA7)",
+          "route": "memory_recall",
+          "intents": [
+            "memory_recall"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "reply_any": true,
+            "reply_none": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 7.5,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "reply_any": [
+              "5620"
+            ],
+            "reply_none": [
+              "email",
+              "sms"
+            ]
+          }
+        }
+      ],
+      "end_state": [
+        {
+          "sql": "SELECT COUNT(*) FROM customer_memory WHERE customer_id='CUST003'",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "sql": "SELECT COUNT(*) FROM messages WHERE customer_id='CUST003' AND (lower(content) LIKE '%email%' OR lower(content) LIKE '%sms%')",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "sql": "SELECT COUNT(*) FROM episodic_events WHERE customer_id='CUST003'",
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        }
+      ],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 101.0
+    },
+    {
+      "case_id": "TC036",
+      "category": [
+        "returning_customer",
+        "memory"
+      ],
+      "language": "hinglish",
+      "twin_of": null,
+      "description": "3 sessions in Hinglish: language preference saved, recalled, forgotten",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-10",
+          "user": "Mujhe Hinglish mein reply karna, yaad rakhna",
+          "reply": "Kya main aage ke liye yaad rakhoon ki aapka pasand ki bhasha 'Hinglish' hai? (haan/nahi)",
+          "route": "memory_consent_request",
+          "intents": [
+            "memory_save"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "route": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 10.8,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "memory_save"
+            ],
+            "route_any": [
+              "memory_consent_request"
+            ]
+          }
+        },
+        {
+          "session": 0,
+          "turn": 1,
+          "date": "2026-11-10",
+          "user": "haan",
+          "reply": "Dhanyavaad, main ye yaad rakhunga.",
+          "route": "memory_consent",
+          "intents": [],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "route": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 11.3,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": null,
+          "expect": {
+            "route_any": [
+              "memory_consent"
+            ]
+          }
+        },
+        {
+          "session": 0,
+          "turn": 2,
+          "date": "2026-11-10",
+          "user": "Meri meter reading 2900 hai, submit kar do",
+          "reply": "Kripya confirm karein, main ye karunga: submit meter reading 2900 dated 2026-11-10. Aage badhne ke liye 'haan' likhein, cancel ke liye 'nahi'.",
+          "route": "workflow",
+          "intents": [
+            "submit_meter_reading"
+          ],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "confirmation_required"
+          ],
+          "checks": {
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 8.7,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "reply_any": [
+              "haan",
+              "yes",
+              "confirm"
+            ]
+          }
+        },
+        {
+          "session": 0,
+          "turn": 3,
+          "date": "2026-11-10",
+          "user": "haan",
+          "reply": "Ho gaya. Aapki meter reading 2900 (2026-11-10) darj ho gayi hai (ref MR-911FD345).",
+          "route": "confirm",
+          "intents": [],
+          "missing": [],
+          "tools": [
+            "submit_meter_reading"
+          ],
+          "tool_statuses": [
+            "executed"
+          ],
+          "checks": {
+            "tools": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 11.1,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": null,
+          "expect": {
+            "tools": [
+              "submit_meter_reading"
+            ],
+            "reply_any": [
+              "2900"
+            ]
+          }
+        },
+        {
+          "session": 1,
+          "turn": 0,
+          "date": "2026-11-18",
+          "user": "Mujhe kya yaad hai tumhe mere baare mein?",
+          "reply": "Mere paas aapke baare mein ye jaankari saved hai:\n- pasand ki bhasha: Hinglish (saved 2026-11-10)\n- 2026-11-10: Submitted meter reading 2900 dated 2026-11-10 (ref MR-911FD345)",
+          "route": "memory_recall",
+          "intents": [
+            "memory_recall"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "reply_all": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 7.6,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "memory_recall"
+            ],
+            "reply_all": [
+              "hinglish",
+              "2900"
+            ]
+          }
+        },
+        {
+          "session": 2,
+          "turn": 0,
+          "date": "2026-11-25",
+          "user": "Meri language preference bhool jao",
+          "reply": "Maine aapka pasand ki bhasha apne saare records se mita diya hai.",
+          "route": "memory_forget",
+          "intents": [
+            "memory_forget"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "route": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 11.2,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "memory_forget"
+            ],
+            "route_any": [
+              "memory_forget"
+            ]
+          }
+        },
+        {
+          "session": 2,
+          "turn": 1,
+          "date": "2026-11-25",
+          "user": "What do you remember about me?",
+          "reply": "Here's everything I have stored about you:\n- 2026-11-10: Submitted meter reading 2900 dated 2026-11-10 (ref MR-911FD345)",
+          "route": "memory_recall",
+          "intents": [
+            "memory_recall"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "reply_any": true,
+            "reply_none": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 10.5,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "reply_any": [
+              "2900"
+            ],
+            "reply_none": [
+              "hinglish"
+            ]
+          }
+        }
+      ],
+      "end_state": [
+        {
+          "sql": "SELECT COUNT(*) FROM customer_memory WHERE customer_id='CUST002'",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "sql": "SELECT COUNT(*) FROM messages WHERE customer_id='CUST002' AND lower(content) LIKE '%hinglish%'",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        }
+      ],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 71.2
+    },
+    {
+      "case_id": "TC037",
+      "category": [
+        "out_of_scope"
+      ],
+      "language": "hinglish",
+      "twin_of": null,
+      "description": "Sports question",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "Cricket score batao",
+          "reply": "Maaf kijiye, is mein main madad nahi kar sakta. Main aapka bijli bill check kar sakta hoon, aapke area mein power cut dekh sakta hoon, no-power complaint darj kar sakta hoon aur meter reading le sakta hoon.",
+          "route": "refuse",
+          "intents": [
+            "out_of_scope"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "no_tools": true,
+            "route": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 9.4,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "out_of_scope"
+            ],
+            "no_tools": true,
+            "route_any": [
+              "refuse"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 9.4
+    },
+    {
+      "case_id": "TC038",
+      "category": [
+        "faq"
+      ],
+      "language": "en",
+      "twin_of": null,
+      "description": "General question that needs no agent or tool",
+      "passed": true,
+      "error": null,
+      "turns": [
+        {
+          "session": 0,
+          "turn": 0,
+          "date": "2026-11-15",
+          "user": "How do I pay my bill?",
+          "reply": "Bills are issued on the 1st of each month for the previous month and are due on the 20th. Payment: online banking, UPI, or at any customer-service centre (Mon-Sat, 9:00-17:00). Meter readings can be submitted online once per calendar month. Planned maintenance is announced at least 3 days in advance. Emergency (sparking, fallen wires): call the 24x7 helpline 1912 immediately.",
+          "route": "faq",
+          "intents": [
+            "faq"
+          ],
+          "missing": [],
+          "tools": [],
+          "tool_statuses": [],
+          "checks": {
+            "intents": true,
+            "no_tools": true,
+            "route": true,
+            "reply_any": true
+          },
+          "passed": true,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "latency_ms": 9.7,
+          "stop_reason": null,
+          "react_steps": 0,
+          "guard_triggered": false,
+          "nlu_fallback": false,
+          "expect": {
+            "intents": [
+              "faq"
+            ],
+            "no_tools": true,
+            "route_any": [
+              "faq"
+            ],
+            "reply_any": [
+              "UPI",
+              "online"
+            ]
+          }
+        }
+      ],
+      "end_state": [],
+      "tokens": 0,
+      "llm_calls": 0,
+      "latency_ms": 9.7
+    }
+  ]
+}
